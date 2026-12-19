@@ -2,3 +2,6 @@ vendor
 .idea
 storage/*
 !storage/.gitkeep
+!storage/resized/
+storage/resized/*
+!storage/resized/.gitkeep
