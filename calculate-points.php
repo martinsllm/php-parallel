@@ -5,11 +5,11 @@ require_once 'vendor/autoload.php';
 use App\Threads\Student\InMemoryStudentRepository;
 use App\Threads\Activity\Activity;
 use parallel\Runtime;
+use parallel\Future;
 
 $repository = new InMemoryStudentRepository();
 $studentList = $repository->all();
 
-$totalPoints = 0;
 $runtimes = [];
 $futures = [];
 
@@ -27,8 +27,6 @@ foreach ($studentList as $i => $student) {
     });
 }
 
-foreach ($futures as $future) {
-    $totalPoints += $future->value();
-}
+$totalPoints = array_reduce($futures, fn (int $total, Future $future) => $future->value() + $total, 0);
 
 printf('We have %d points today%s', $totalPoints, PHP_EOL);
