@@ -17,9 +17,6 @@ class InMemoryStudentRepository implements StudentRepository
         );
     }
 
-    /**
-     * @return Activity[]
-     */
     public function activitiesInADay(Student $student): array
     {
         $exercisesNumber = rand(1, 100);
